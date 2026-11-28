@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syllabus Tracker | Vision Science Point Academy</title>
+<style>
+:root{
+  --bg:#f4f6fb;--card:#ffffff;--ink:#182235;--muted:#68758a;--line:#e5e9f1;
+  --accent:#3157d5;--soft:#edf1ff;--green:#16865b;--track:#e9edf5;--hover:#fafbff;--done:#8993a4;--topic:#354157;
+  --h1:#172554;--h2:#3157d5;
+  --c-Physics:#3157d5;--c-Chemistry:#e07b39;--c-Mathematics:#16865b;--c-Biology:#b4448f;
+}
+[data-theme="dark"]{
+  --bg:#0f1420;--card:#171e2e;--ink:#e8edf7;--muted:#93a0b8;--line:#263148;
+  --accent:#6f8cff;--soft:#222c47;--green:#34d399;--track:#263148;--hover:#1c2437;--done:#6b7790;--topic:#c5cee0;
+  --h1:#0b1020;--h2:#27409a;
+  --c-Physics:#6f8cff;--c-Chemistry:#f0985a;--c-Mathematics:#34d399;--c-Biology:#e879b9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);transition:background .2s,color .2s}
+header{background:linear-gradient(120deg,var(--h1),var(--h2));color:#fff;padding:26px 18px 22px}
+.wrap{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:clamp(24px,4.5vw,36px);margin:0 0 4px;letter-spacing:.3px}
+.academy{font-size:clamp(16px,2.5vw,20px);font-weight:650;color:#fff;margin:0 0 4px}
+header p.sub{margin:0;color:#dbe4ff;font-size:13px}
+#theme{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:9px 15px;font-weight:650;cursor:pointer;white-space:nowrap}
+#theme:hover{background:rgba(255,255,255,.28)}
+main{max-width:1050px;margin:20px auto;padding:0 14px}
+
+.hero{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;flex-wrap:wrap}
+.ring{position:relative;width:130px;height:130px;flex:none}
+.ring svg{transform:rotate(-90deg);width:130px;height:130px}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:var(--track)}
+.ring .fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .5s}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:800}
+.herotext{flex:1;min-width:200px}
+.motivate{font-size:20px;font-weight:750;margin-bottom:10px}
+.nums{display:flex;gap:26px;flex-wrap:wrap}
+.nums div strong{display:block;font-size:24px}
+.nums div span{color:var(--muted);font-size:13px}
+
+.subcards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:6px}
+.subcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;border-left:5px solid var(--c)}
+.subcard:hover{background:var(--hover)}
+.subcard b{display:block}
+.subcard small{color:var(--muted)}
+.bar{height:8px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;width:0;background:var(--c,var(--green));transition:width .3s}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:650;color:var(--ink);cursor:pointer}
+.tab.active{background:var(--c);color:#fff;border-color:var(--c)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input{flex:1;min-width:190px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;background:var(--card);color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.btn:hover,.tab:hover{filter:brightness(.96)}
+.subjectline{display:flex;justify-content:space-between;gap:12px;margin:8px 2px 14px;color:var(--muted);font-size:13px}
+
+.chapter{margin:10px 0;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:box-shadow .3s,border-color .3s}
+.chhead{display:flex;align-items:center;gap:12px;padding:14px 16px 10px;cursor:pointer}
+.chhead:hover{background:var(--hover)}
+.num{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--c);display:grid;place-items:center;font-weight:750;flex:none}
+.chname{flex:1;font-weight:700}
+.count{font-size:12px;color:var(--muted);white-space:nowrap}
+.chev{color:var(--muted);transition:transform .2s}
+.chapter.open .chev{transform:rotate(180deg)}
+.chbar{height:5px;background:var(--track);margin:0 16px 12px;border-radius:99px;overflow:hidden}
+.chbar i{display:block;height:100%;background:var(--c);transition:width .3s}
+.chapter.complete{border-color:var(--green);box-shadow:0 0 0 2px rgba(22,134,91,.25),0 0 16px rgba(52,211,153,.25)}
+.chapter.complete .num{background:var(--green);color:#fff}
+.chapter.complete .chbar i{background:var(--green)}
+.celebrate{animation:pop .7s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.02)}100%{transform:scale(1)}}
+.topics{display:none;padding:0 16px 14px 62px}
+.chapter.open .topics{display:block}
+.topic{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--line);color:var(--topic);cursor:pointer}
+.topic input{width:17px;height:17px;margin:3px 0 0;accent-color:var(--green);flex:none}
+.topic.done span{text-decoration:line-through;color:var(--done)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+footer{max-width:1050px;margin:22px auto 35px;padding:0 16px;color:var(--muted);font-size:14px;text-align:center;font-weight:600;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(80px);background:var(--green);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;opacity:0;transition:.4s;z-index:9}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@media(max-width:900px){.subcards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .subcards{grid-template-columns:1fr}
+  .hero{justify-content:center;text-align:center}
+  .nums{justify-content:center}
+  .chhead{padding:12px 12px 10px}.topics{padding-left:48px}.chbar{margin:0 12px 12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Syllabus Tracker</h1>
+      <div class="academy">Vision Science Point Academy</div>
+      <p class="sub">Class 12 HSC · Maharashtra State Board · Physics · Chemistry · Mathematics &amp; Statistics · Biology</p>
+    </div>
+    <button id="theme">🌙 Dark</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="ring">
+      <svg viewBox="0 0 130 130"><circle class="bg" cx="65" cy="65" r="54"/><circle class="fg" id="fg" cx="65" cy="65" r="54" stroke-dasharray="339.29" stroke-dashoffset="339.29"/></svg>
+      <div class="pct" id="percent">0%</div>
+    </div>
+    <div class="herotext">
+      <div class="motivate" id="motivate">Let’s get started! 💪</div>
+      <div class="nums">
+        <div><strong id="doneCount">0</strong><span>Topics completed</span></div>
+        <div><strong id="totalCount">0</strong><span>Total topics</span></div>
+        <div><strong id="leftCount">0</strong><span>Topics remaining</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="subcards" id="subcards"></section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-sub="Physics">Physics</button>
+    <button class="tab" data-sub="Chemistry">Chemistry</button>
+    <button class="tab" data-sub="Mathematics">Mathematics &amp; Statistics</button>
+    <button class="tab" data-sub="Biology">Biology</button>
+  </nav>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search chapters or topics…">
+    <button class="btn" id="expand">Expand all</button>
+    <button class="btn" id="collapse">Collapse all</button>
+    <button class="btn" id="reset">Reset subject</button>
+  </div>
+  <div class="subjectline"><span id="subjectTitle">Physics</span><span id="subjectProgress">0 / 0 topics</span></div>
+  <div id="chapters"></div>
+</main>
+<footer>Vision Science Point Academy<br>Aman Sir</footer>
+<div id="toast"></div>
+
+<script>
+const syllabus = {
+"Physics":[
+["Rotational Dynamics",["Angular displacement, velocity and acceleration","Uniform and non-uniform circular motion","Torque and angular momentum","Moment of inertia and radius of gyration","Theorems of parallel and perpendicular axes","Rolling motion","Kinetic energy of rotation","Conservation of angular momentum"]],
+["Mechanical Properties of Fluids",["Pressure in fluids and Pascal’s law","Variation of pressure with depth","Buoyancy and Archimedes’ principle","Surface tension and surface energy","Angle of contact and capillarity","Viscosity and Stokes’ law","Equation of continuity","Bernoulli’s theorem and applications"]],
+["Kinetic Theory of Gases and Radiation",["Ideal gas equation and assumptions of kinetic theory","Pressure exerted by a gas","Kinetic interpretation of temperature","RMS speed and average kinetic energy","Degrees of freedom and law of equipartition","Specific heat capacities of gases","Mean free path","Black body radiation and Kirchhoff’s law","Stefan’s law, Wien’s displacement law"]],
+["Thermodynamics",["Thermal equilibrium and zeroth law","Heat, work and internal energy","First law of thermodynamics","Thermodynamic processes","Molar specific heats of a gas","Reversible and irreversible processes","Second law of thermodynamics","Heat engines and refrigerators"]],
+["Oscillations",["Periodic motion and simple harmonic motion","Displacement, velocity and acceleration in SHM","Energy of a particle executing SHM","Simple pendulum","Combination of springs","Damped and forced oscillations","Resonance"]],
+["Superposition of Waves",["Principle of superposition","Progressive waves and wave equation","Reflection of waves","Stationary waves","Vibrations of strings","Organ pipes and air columns","Beats"]],
+["Wave Optics",["Huygens’ principle and wavefronts","Reflection and refraction using wave theory","Interference of light","Young’s double-slit experiment","Diffraction of light","Polarisation","Brewster’s law and applications"]],
+["Electrostatics",["Electric charge and Coulomb’s law","Electric field and field lines","Electric dipole and dipole moment","Electric flux and Gauss’s law","Applications of Gauss’s law","Electric potential and potential energy","Equipotential surfaces","Capacitance and capacitors","Combination of capacitors and energy stored"]],
+["Current Electricity",["Electric current and drift velocity","Ohm’s law and resistance","Resistivity and temperature dependence","Series and parallel combinations","Cells, EMF and internal resistance","Kirchhoff’s laws","Wheatstone bridge and metre bridge","Potentiometer and applications"]],
+["Magnetic Fields due to Electric Current",["Magnetic field and Biot–Savart law","Magnetic field due to a straight conductor","Ampere’s circuital law","Magnetic field of a solenoid and toroid","Force on a moving charge","Force on a current-carrying conductor","Force between parallel currents","Torque on a current loop","Moving coil galvanometer"]],
+["Magnetic Materials",["Magnetic dipole and bar magnet","Magnetic field lines and Earth’s magnetism","Magnetisation and magnetic intensity","Magnetic susceptibility and permeability","Dia-, para- and ferromagnetism","Hysteresis and magnetic materials"]],
+["Electromagnetic Induction",["Magnetic flux","Faraday’s laws of induction","Lenz’s law","Motional EMF","Induced electric fields","Self-inductance and mutual inductance","Eddy currents","Energy stored in an inductor"]],
+["AC Circuits",["Alternating voltage and current","Peak, average and RMS values","AC through resistor, inductor and capacitor","Reactance and impedance","Series LCR circuit","Resonance and quality factor","Power in AC circuits and power factor","Transformer"]],
+["Dual Nature of Radiation and Matter",["Photoelectric effect and observations","Einstein’s photoelectric equation","Work function and threshold frequency","Particle nature of light","de Broglie wavelength","Davisson–Germer experiment"]],
+["Structure of Atoms and Nuclei",["Rutherford’s atomic model","Bohr’s model and hydrogen spectrum","Energy levels and atomic spectra","Composition and size of nucleus","Mass defect and binding energy","Radioactivity and decay law","Nuclear fission and fusion"]],
+["Semiconductor Devices",["Energy bands in solids","Intrinsic and extrinsic semiconductors","p-type and n-type semiconductors","p-n junction diode and characteristics","Rectifier circuits","Zener diode and voltage regulation","Transistor action and configurations","Logic gates"]]
+],
+"Chemistry":[
+["Solid State",["Classification of solids","Crystal lattice and unit cell","Seven crystal systems and Bravais lattices","Number of particles in a unit cell","Close packing in solids","Voids in crystal structures","Packing efficiency","Imperfections and defects","Electrical and magnetic properties of solids"]],
+["Solutions",["Types of solutions and concentration terms","Solubility of solids and gases","Vapour pressure of solutions","Raoult’s law","Ideal and non-ideal solutions","Colligative properties","Relative lowering of vapour pressure","Elevation of boiling point and depression of freezing point","Osmotic pressure and molar mass","Abnormal molar mass and van’t Hoff factor"]],
+["Ionic Equilibria",["Electrolytes and ionisation","Acids, bases and conjugate pairs","Ionisation constants and pH","Common ion effect","Buffer solutions","Salt hydrolysis","Solubility product and precipitation","Acid-base indicators and titrations"]],
+["Chemical Thermodynamics",["System, surroundings and state functions","Types of thermodynamic processes","Work, heat and internal energy","First law of thermodynamics","Enthalpy and heat capacity","Hess’s law","Enthalpy changes of reactions","Entropy and spontaneity","Gibbs free energy"]],
+["Electrochemistry",["Electrochemical cells","Electrode potential and standard electrode potential","Nernst equation","Cell EMF and spontaneity","Conductance and conductivity","Molar conductivity and variation with concentration","Kohlrausch’s law","Electrolysis and Faraday’s laws","Batteries and fuel cells","Corrosion"]],
+["Chemical Kinetics",["Rate of reaction and rate law","Factors affecting reaction rate","Order and molecularity","Integrated rate equations","Zero-order reactions","First-order reactions and half-life","Temperature dependence and Arrhenius equation","Activation energy and collision theory"]],
+["Elements of Groups 16, 17 and 18",["Position and electronic configuration","Trends in physical and chemical properties","Group 16: oxygen family","Ozone and oxides of sulphur","Group 17: halogen family","Hydrogen halides and interhalogen compounds","Oxoacids of halogens","Group 18: noble gases and compounds"]],
+["Transition and Inner Transition Elements",["Position and electronic configuration","General properties of d-block elements","Variable oxidation states","Colour, magnetic properties and catalytic behaviour","Complex formation and alloy formation","Important compounds of transition elements","Lanthanoids and lanthanoid contraction","Actinoids and comparison with lanthanoids"]],
+["Coordination Compounds",["Werner’s theory","Ligands, coordination number and coordination sphere","Nomenclature of coordination compounds","Isomerism in coordination compounds","Bonding: valence bond theory","Crystal field theory and splitting","Magnetic properties and colour","Stability and applications"]],
+["Halogen Derivatives",["Classification and nomenclature","Nature of C–X bond","Preparation of haloalkanes and haloarenes","Physical properties","Nucleophilic substitution reactions","SN1 and SN2 mechanisms","Elimination reactions","Uses and environmental effects"]],
+["Alcohols, Phenols and Ethers",["Classification and nomenclature","Preparation of alcohols","Physical properties of alcohols","Chemical reactions of alcohols","Preparation and properties of phenols","Acidity of phenols and reactions","Preparation of ethers","Chemical reactions and uses of ethers"]],
+["Aldehydes, Ketones and Carboxylic Acids",["Nomenclature and structure of carbonyl compounds","Preparation of aldehydes and ketones","Nucleophilic addition reactions","Oxidation and reduction reactions","Aldol and Cannizzaro reactions","Preparation of carboxylic acids","Acidity and reactions of carboxylic acids","Important tests and uses"]],
+["Amines",["Classification and nomenclature","Structure and basicity of amines","Preparation of amines","Physical properties","Chemical reactions of amines","Diazonium salts and coupling reactions","Distinguishing tests"]],
+["Biomolecules",["Carbohydrates: classification and structures","Glucose and fructose","Disaccharides and polysaccharides","Amino acids and proteins","Levels of protein structure and denaturation","Enzymes","Vitamins","Nucleic acids: DNA and RNA"]],
+["Introduction to Polymer Chemistry",["Classification of polymers","Addition and condensation polymerisation","Molecular mass of polymers","Natural and synthetic polymers","Thermoplastics and thermosetting polymers","Elastomers and fibres","Important commercial polymers and uses","Biodegradable polymers"]],
+["Green Chemistry and Nanochemistry",["Principles of green chemistry","Atom economy and waste prevention","Safer solvents and catalysis","Sustainable chemical processes","Nanomaterials and nanoparticles","Methods of preparation","Properties and applications of nanomaterials","Characterisation techniques"]]
+],
+"Mathematics":[
+["Part I · 1. Mathematical Logic",["Statements and truth values","Logical connectives: conjunction, disjunction, conditional, biconditional, negation","Truth tables of statement patterns","Logical equivalence","Tautology, contradiction and contingency","Quantifiers and quantified statements","Duals and negation of compound statements","Converse, inverse and contrapositive","Algebra of statements (laws of logic)","Application of logic to switching circuits"]],
+["Part I · 2. Matrices",["Elementary transformations","Inverse of a matrix by elementary transformations","Minors, cofactors and adjoint of a matrix","Inverse of a matrix by adjoint method","Solving linear equations by method of inversion","Solving linear equations by method of reduction"]],
+["Part I · 3. Trigonometric Functions",["Trigonometric equations and principal solutions","General solutions of trigonometric equations","Polar co-ordinates and relation with Cartesian co-ordinates","Solution of a triangle","Sine rule","Cosine rule","Projection rule","Half angle formulae, Heron's formula and Napier's analogy","Inverse trigonometric functions and principal values","Properties of inverse trigonometric functions"]],
+["Part I · 4. Pair of Straight Lines",["Combined equation of a pair of lines","Homogeneous equation of degree two","Auxiliary equation and slopes of lines","Angle between the lines ax² + 2hxy + by² = 0","Conditions for perpendicular and coincident lines","General second degree equation in x and y","Condition for a pair of lines and point of intersection","Bisectors of the angles between the lines"]],
+["Part I · 5. Vectors",["Types of vectors and algebra of vectors","Collinear and coplanar vectors","Linear combination, linear dependence and independence","Three dimensional co-ordinate system and position vector","Section formula (internal and external), centroid and incentre","Scalar (dot) product, angle and projections","Direction angles, direction cosines and direction ratios","Vector (cross) product and its applications","Scalar triple product, volume of parallelepiped and tetrahedron","Vector triple product"]],
+["Part I · 6. Line and Plane",["Vector and Cartesian equations of a line","Line through a point and parallel to a vector / through two points","Distance of a point from a line","Skew lines and shortest distance between lines","Distance between parallel lines","Equations of a plane in different forms","Plane through the intersection of two planes","Angle between two planes and between a line and a plane","Coplanarity of two lines","Distance of a point from a plane"]],
+["Part I · 7. Linear Programming",["Linear inequations in two variables and convex sets","Graphical solution of linear inequations","Meaning and mathematical formulation of L.P.P.","Feasible region and feasible solution","Solving L.P.P. graphically (corner point method)"]],
+["Part II · 1. Differentiation",["Derivatives of composite functions (chain rule)","Geometrical meaning of derivative","Derivatives of inverse functions","Derivatives of inverse trigonometric functions","Logarithmic differentiation","Derivatives of implicit functions","Derivatives of parametric functions","Differentiation of one function w.r.t. another","Higher order derivatives","nth derivative of standard functions"]],
+["Part II · 2. Applications of Derivatives",["Tangents and normals","Derivative as a rate measure","Velocity, acceleration and jerk","Approximations","Rolle's theorem","Lagrange's mean value theorem","Increasing and decreasing functions","Maxima and minima: first derivative test","Maxima and minima: second derivative test and word problems"]],
+["Part II · 3. Indefinite Integration",["Elementary integration formulae and properties","Integration by substitution","Integrals of trigonometric functions","Special integrals (1/(x²±a²), 1/√(a²−x²) etc.)","Integrals of the form 1/(ax²+bx+c) and 1/√(ax²+bx+c)","Integrals of the form (px+q)/(ax²+bx+c) and (px+q)/√(ax²+bx+c)","Integration by parts","Integral of the type eˣ[f(x) + f'(x)]","Integration by partial fractions"]],
+["Part II · 4. Definite Integration",["Definite integral as limit of a sum","Fundamental theorem of integral calculus","Properties of definite integrals","Evaluation using substitution and properties","Reduction formulae for sinⁿx and cosⁿx"]],
+["Part II · 5. Application of Definite Integration",["Area under a curve","Area bounded by a curve, axis and given lines","Area between two curves","Area of circle and ellipse"]],
+["Part II · 6. Differential Equations",["Order and degree of a differential equation","Formation of differential equations","Solution of a differential equation","Variable separable method","Homogeneous differential equations","Linear differential equations","Applications: population growth, radioactive decay, Newton's law of cooling"]],
+["Part II · 7. Probability Distributions",["Random variables: discrete and continuous","Probability mass function of a discrete random variable","Cumulative distribution function","Expected value and variance of a discrete random variable","Probability density function of a continuous random variable","Cumulative distribution function of a continuous random variable"]],
+["Part II · 8. Binomial Distribution",["Bernoulli trials","Binomial distribution and its probability function","Mean and variance of binomial distribution","Problems on binomial distribution"]]
+],
+"Biology":[
+["Reproduction in Lower and Higher Plants",["Asexual reproduction","Sexual reproduction","Microsporogenesis","Structure of anatropous ovule","Megasporogenesis","Pollination","Outbreeding devices","Pollen–pistil interaction","Double fertilization","Development of endosperm","Development of embryo","Seed and fruit development","Apomixis","Parthenocarpy","Polyembryony"]],
+["Reproduction in Lower and Higher Animals",["Asexual reproduction in animals","Sexual reproduction in animals","Menstrual cycle (ovarian cycle)","Gametogenesis","Fertilization / syngamy","Embryonic development","Pregnancy","Placenta","Parturition","Lactation","Reproductive health","Birth control","Sexually transmitted diseases (STDs)","Infertility"]],
+["Inheritance and Variation",["Chromosomes and mechanism of inheritance","Genetic terminology","Mendel’s laws of inheritance","Back cross and test cross","Deviations from Mendel’s findings","Chromosomal theory of inheritance","Chromosomes","Linkage and crossing over","Autosomal inheritance","Sex linked inheritance","Sex determination","Genetic disorders"]],
+["Molecular Basis of Inheritance",["The discovery of DNA","The genetic material is DNA","DNA packaging","DNA replication","Protein synthesis","Regulation of gene expression","Operon concept","Genomics","Human Genome Project","DNA fingerprinting"]],
+["Origin and Evolution of Life",["Origin of life (protobiogenesis)","Chemical evolution of life","Organic evolution","Darwinism","Mutation theory","Modern synthetic theory of evolution","Mechanism of organic evolution","Hardy–Weinberg’s principle","Adaptive radiation","Evidences of organic evolution","Speciation","Geological time scale","Human evolution"]],
+["Plant Water Relation",["Properties of water","Water absorbing organ","Water available to roots for absorption","Absorption of water by roots from soil","Water potential","Plasmolysis","Path of water across the root","Mechanism of absorption of water","Translocation of water","Transport of mineral ions","Transport of food","Transpiration","Structure of stomatal apparatus"]],
+["Plant Growth and Mineral Nutrition",["Plant growth","Phases of growth","Conditions for growth","Growth rate and types of growth","Growth curve","Differentiation, de-differentiation, re-differentiation","Development","Plasticity","Growth hormones","Photoperiodism","Vernalization","Mineral nutrition","Nitrogen cycle"]],
+["Respiration and Circulation",["Organs of respiratory exchange","Human respiratory system","Mechanism of respiration","Regulation of breathing","Modified respiratory movements","Common disorders of respiratory system","Transportation in living organisms","Circulation in animals","Circulatory system in human","Red blood corpuscles (erythrocytes)","White blood corpuscles (leucocytes)","Thrombocytes (platelets)","Heart","Working mechanism of human heart","Blood vessels","Blood pressure","Electrocardiogram","Lymphatic system"]],
+["Control and Co-ordination",["Nervous system in Hydra","Nervous system in Planaria","Neural tissue","Synapse","Transmission of nerve impulse","Human nervous system","Sensory receptors","Disorders of nervous system","Endocrine system","Major endocrine glands"]],
+["Human Health and Diseases",["Immunity","Structure of antibody","Common human diseases","Adolescence","Addiction","Drug abuse"]],
+["Enhancement of Food Production",["Improvement in food production","Plant breeding","Tissue culture","Single cell protein (SCP)","Biofortification","Animal husbandry","Microbes in human welfare","Role of microbes in industrial production","Microbes in sewage treatment","Microbes in energy generation","Role of microbes as biocontrol agents","Role of microbes as biofertilizers"]],
+["Biotechnology",["Biotechnology: introduction","Principles and processes of biotechnology","Methodology for rDNA technology","Applications of biotechnology","Bioethics, bio-piracy and bio-patent","Effects of biotechnology on the environment","Effects of biotechnology on human health","Biopatent and biopiracy"]],
+["Organisms and Populations",["Organisms and the environment","Major abiotic factors","Adaptation","Population","Population interactions"]],
+["Ecosystems and Energy Flow",["Ecosystem","Energy flow","Ecological pyramids","Nutrient cycles","Ecological succession","Ecosystem services"]],
+["Biodiversity, Conservation and Environmental Issues",["Levels of biodiversity","Patterns of biodiversity","Biodiversity: current scenario","Loss of biodiversity","Conservation of biodiversity","Biological Diversity Act 2002","Environmental issues","Greenhouse effect and global warming","Ozone depletion","Deforestation","Mission Harit Maharashtra"]]
+]
+};
+
+const KEY='hsc12-syllabus-v1';
+const THEME_KEY='hsc12-theme';
+const LABELS={"Physics":"Physics","Chemistry":"Chemistry","Mathematics":"Mathematics & Statistics","Biology":"Biology"};
+const CIRC=339.29;
+
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+let state=load(KEY,{});
+let subject='Physics';
+let openSet=new Set();
+let justCompleted=null;
+const $=id=>document.getElementById(id);
+const idFor=(s,c,t)=>[s,c,t].join('::');
+const isDone=(s,c,t)=>!!state[idFor(s,c,t)];
+
+function subjectStats(s){
+  let total=0,done=0;
+  syllabus[s].forEach(([c,ts],ci)=>ts.forEach((t,ti)=>{total++;if(isDone(s,ci,ti))done++}));
+  return {total,done};
+}
+function motivation(p){
+  if(p===0)return 'Let\u2019s get started! 💪';
+  if(p<25)return 'Great start! Keep going 🙂';
+  if(p<50)return 'You are doing well 🚀';
+  if(p<75)return 'Halfway there! 🔥';
+  if(p<100)return 'Almost there, a little more! 🎯';
+  return 'All topics complete! Congratulations 🎉';
+}
+function toast(msg){
+  const t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function stats(){
+  let total=0,done=0,cards='';
+  Object.keys(syllabus).forEach(s=>{
+    const st=subjectStats(s);total+=st.total;done+=st.done;
+    const p=st.total?Math.round(st.done/st.total*100):0;
+    cards+=`<div class="subcard" style="--c:var(--c-${s})" data-sub="${s}"><b>${LABELS[s]}</b><small>${st.done} / ${st.total} topics · ${p}%</small><div class="bar"><i style="width:${p}%"></i></div></div>`;
+  });
+  const pct=total?Math.round(done/total*100):0;
+  $('doneCount').textContent=done;
+  $('totalCount').textContent=total;
+  $('leftCount').textContent=total-done;
+  $('percent').textContent=pct+'%';
+  $('fg').style.strokeDashoffset=CIRC*(1-pct/100);
+  $('motivate').textContent=motivation(pct);
+  $('subcards').innerHTML=cards;
+}
+
+function render(){
+  stats();
+  const data=syllabus[subject];
+  const q=$('search').value.toLowerCase().trim();
+  document.documentElement.style.setProperty('--c',`var(--c-${subject})`);
+  let out='',visible=0;
+  data.forEach(([ch,topics],ci)=>{
+    const chMatch=ch.toLowerCase().includes(q);
+    const matches=topics.map((t,ti)=>({t,ti})).filter(x=>!q||chMatch||x.t.toLowerCase().includes(q));
+    if(q&&!matches.length)return;
+    visible++;
+    const dc=topics.filter((t,ti)=>isDone(subject,ci,ti)).length;
+    const complete=dc===topics.length;
+    const pc=Math.round(dc/topics.length*100);
+    const isOpen=openSet.has(subject+'::'+ci)||!!q;
+    const cele=(justCompleted===subject+'::'+ci)?'celebrate':'';
+    out+=`<section class="chapter ${isOpen?'open':''} ${complete?'complete':''} ${cele}"><div class="chhead" data-toggle="${ci}"><div class="num">${complete?'✓':ci+1}</div><div class="chname">${ch}${complete?' 🎉':''}</div><div class="count">${dc}/${topics.length} done</div><div class="chev">⌄</div></div><div class="chbar"><i style="width:${pc}%"></i></div><div class="topics">`;
+    matches.forEach(({t,ti})=>{
+      const d=isDone(subject,ci,ti);
+      out+=`<label class="topic ${d?'done':''}"><input type="checkbox" data-ch="${ci}" data-ti="${ti}" ${d?'checked':''}><span>${t}</span></label>`;
+    });
+    out+='</div></section>';
+  });
+  justCompleted=null;
+  $('chapters').innerHTML=out||'<div class="empty">No matching chapters or topics.</div>';
+  const st=subjectStats(subject);
+  $('subjectTitle').textContent=LABELS[subject];
+  $('subjectProgress').textContent=`${st.done} / ${st.total} topics completed · ${visible} chapters shown`;
+  document.querySelectorAll('.tab').forEach(b=>{
+    b.classList.toggle('active',b.dataset.sub===subject);
+    b.style.setProperty('--c',`var(--c-${b.dataset.sub})`);
+  });
+}
+
+function save(){store(KEY,state);render()}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b){subject=b.dataset.sub;$('search').value='';render()}});
+$('subcards').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b){subject=b.dataset.sub;$('search').value='';render();window.scrollTo({top:document.querySelector('.tabs').offsetTop-10,behavior:'smooth'})}});
+$('chapters').addEventListener('change',e=>{
+  if(e.target.matches('input[type=checkbox]')){
+    const ci=+e.target.dataset.ch,ti=+e.target.dataset.ti;
+    const k=idFor(subject,ci,ti);
+    const topics=syllabus[subject][ci][1];
+    const before=topics.filter((t,i)=>isDone(subject,ci,i)).length===topics.length;
+    if(e.target.checked)state[k]=true;else delete state[k];
+    const after=topics.filter((t,i)=>isDone(subject,ci,i)).length===topics.length;
+    openSet.add(subject+'::'+ci);
+    if(!before&&after){justCompleted=subject+'::'+ci;toast('🎉 Chapter complete: '+syllabus[subject][ci][0])}
+    save();
+  }
+});
+$('chapters').addEventListener('click',e=>{
+  const h=e.target.closest('[data-toggle]');
+  if(h){
+    const k=subject+'::'+h.dataset.toggle;
+    if(openSet.has(k))openSet.delete(k);else openSet.add(k);
+    h.parentElement.classList.toggle('open');
+  }
+});
+$('search').addEventListener('input',render);
+$('expand').onclick=()=>{syllabus[subject].forEach((c,ci)=>openSet.add(subject+'::'+ci));render()};
+$('collapse').onclick=()=>{syllabus[subject].forEach((c,ci)=>openSet.delete(subject+'::'+ci));$('search').value='';render()};
+$('reset').onclick=()=>{
+  if(confirm('Clear all completed ticks for '+LABELS[subject]+'?')){
+    syllabus[subject].forEach((c,ci)=>c[1].forEach((t,ti)=>delete state[idFor(subject,ci,ti)]));
+    save();
+  }
+};
+
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  $('theme').textContent=t==='dark'?'☀️ Light':'🌙 Dark';
+}
+let theme=load(THEME_KEY,null);
+if(!theme)theme=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+applyTheme(theme);
+$('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';store(THEME_KEY,theme);applyTheme(theme)};
+
+openSet.add('Physics::0');
+render();
+</script>
+</body>
+</html>
